@@ -1,0 +1,2 @@
+# Compatibility entry point. Run from Backend/ or use this path directly.
+-r ../requirements-ai.txt

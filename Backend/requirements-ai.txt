@@ -1,0 +1,6 @@
+-r requirements.txt
+
+# Optional AI planning: the backend falls back to deterministic rules if these
+# packages or the GROQ_API_KEY are unavailable.
+langchain-groq>=1.1,<2.0
+langchain-core>=1.0,<2.0

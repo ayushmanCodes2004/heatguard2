@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f9">
+    <title>HeatGuard — nearby heat-safety places</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.css"
+      crossorigin=""
+    >
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="HeatGuard home">
+          <span class="brand-mark" aria-hidden="true">H</span>
+          <span>HeatGuard<span class="brand-dot">.</span></span>
+        </a>
+        <span class="topbar-note"><span class="status-dot"></span> Heat-safety support for outdoor workers</span>
+      </header>
+
+      <section class="hero" aria-labelledby="heading">
+        <p class="eyebrow">HEAT SAFETY ON YOUR SHIFT</p>
+        <h1 id="heading">When the heat rises,<br><span>find a place to pause.</span></h1>
+        <p class="intro">Find potential nearby water, rest spots, and health services with suggestions tailored to your outdoor work.</p>
+      </section>
+
+      <section class="search-panel" aria-label="Search nearby places">
+        <form id="search-form">
+          <label class="field-label" for="query">What would help you right now?</label>
+          <div class="query-wrap">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="query" name="query" maxlength="500" required placeholder="e.g. drinking water and a shaded place to rest" autocomplete="off">
+          </div>
+          <div class="form-grid">
+            <div class="form-field">
+              <label class="field-label" for="worker-profile">Your work profile</label>
+              <div class="input-wrap">
+                <span class="pin-icon" aria-hidden="true">◉</span>
+                <select id="worker-profile" name="workerProfile" required>
+                  <option value="" selected disabled>Choose your role</option>
+                  <option value="gig_worker">Delivery partner / gig worker</option>
+                  <option value="traffic_police">Traffic police</option>
+                  <option value="construction_worker">Construction worker</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-field">
+              <label class="field-label" for="route-mode">Directions travel mode</label>
+              <div class="input-wrap">
+                <select id="route-mode">
+                  <option value="walking" selected>Walking</option>
+                  <option value="cycling">Cycling</option>
+                  <option value="driving">Driving</option>
+                </select>
+              </div>
+            </div>
+            <div class="coordinate-grid">
+              <div class="form-field">
+                <label class="field-label" for="latitude">Latitude</label>
+                <div class="input-wrap">
+                  <input id="latitude" name="latitude" type="number" min="-90" max="90" step="any" required placeholder="e.g. 12.9716">
+                </div>
+              </div>
+              <div class="form-field">
+                <label class="field-label" for="longitude">Longitude</label>
+                <div class="input-wrap">
+                  <input id="longitude" name="longitude" type="number" min="-180" max="180" step="any" required placeholder="e.g. 77.5946">
+                </div>
+              </div>
+            </div>
+            <p class="coordinate-hint">Enter decimal coordinates for the search center. In a map, right-click a location to copy its latitude and longitude. These coordinates will be used as the directions origin.</p>
+          </div>
+          <button class="submit-button" id="submit-button" type="submit">
+            <span>Find places</span><span class="button-arrow" aria-hidden="true">→</span>
+          </button>
+          <p class="privacy-note"><span aria-hidden="true">◇</span> These are potential places, not verified cooling or safety sites. Confirm access and availability.</p>
+        </form>
+      </section>
+
+      <section class="results-section" id="results-section" aria-live="polite" hidden>
+        <div class="results-heading">
+          <div>
+            <p class="eyebrow">POTENTIAL PLACES TO PAUSE</p>
+            <h2 id="results-title">Nearby heat-safety support</h2>
+            <p class="results-subtitle" id="results-subtitle"></p>
+          </div>
+          <span class="result-count" id="result-count"></span>
+        </div>
+        <div class="search-summary" id="search-summary"></div>
+        <div class="map-panel">
+          <div class="map-heading">
+            <h3>Nearby places on the map</h3>
+            <div class="map-legend" aria-label="Map markers">
+              <span><i class="map-legend-dot current" aria-hidden="true"></i>Your location</span>
+              <span><i class="map-legend-dot recommended" aria-hidden="true"></i>Recommended places</span>
+            </div>
+          </div>
+          <p class="map-message" id="map-message" role="status" hidden></p>
+          <div
+            class="places-map"
+            id="places-map"
+            role="region"
+            aria-label="Map showing your location and all recommended nearby places"
+          ></div>
+        </div>
+        <div class="results-list" id="results-list"></div>
+      </section>
+
+      <div class="message" id="message" role="status" hidden></div>
+      <footer>© <a href="https://openfreemap.org/" target="_blank" rel="noopener noreferrer">OpenFreeMap</a> · © OpenMapTiles · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> · Suggestions interpreted by Groq</footer>
+    </main>
+    <script src="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.js" crossorigin=""></script>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

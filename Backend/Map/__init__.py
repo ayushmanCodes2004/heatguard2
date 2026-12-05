@@ -1,0 +1,1 @@
+"""HeatGuard application package."""
